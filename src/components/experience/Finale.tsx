@@ -1,11 +1,9 @@
 import type { CSSProperties } from "react";
-import { RotateCcw } from "lucide-react";
 import tailLight from "@/assets/tail-light.jpg";
-import { Button } from "@/components/ui/button";
 import { useInView } from "./useInView";
 import { Particles } from "./Particles";
 
-export function Finale({ onReplay }: { onReplay: () => void }) {
+export function Finale() {
   const { ref, visible } = useInView<HTMLElement>(0.4);
   return (
     <section id="finale" ref={ref} data-visible={visible} className="section-screen bg-void">
@@ -34,12 +32,6 @@ export function Finale({ onReplay }: { onReplay: () => void }) {
         <p className="tagline reveal mt-8" style={{ "--d": "1100ms" } as CSSProperties}>
           Your sound. Your identity.
         </p>
-        <div className="reveal mt-12" style={{ "--d": "1400ms" } as CSSProperties}>
-          <Button variant="cinematic" size="xl" onClick={onReplay}>
-            <RotateCcw />
-            REPLAY EXPERIENCE
-          </Button>
-        </div>
       </div>
       <p className="absolute bottom-5 left-0 right-0 mx-auto max-w-3xl px-6 text-center text-[0.6rem] leading-relaxed tracking-wider text-muted-foreground/60">
         An independent, fan-made personal experience. Not affiliated with, endorsed by or issued by

@@ -15,7 +15,7 @@ import { useInView } from "./useInView";
 
 const CARD_SIZE = "w-[min(920px,92vw,calc((100svh_-_330px)_*_1.587))] min-w-[min(300px,92vw)]";
 
-export function OwnerCard({ resetKey }: { resetKey: number }) {
+export function OwnerCard() {
   const { ref, visible } = useInView<HTMLElement>(0.3);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const tiltRef = useRef<HTMLDivElement>(null);
@@ -23,11 +23,6 @@ export function OwnerCard({ resetKey }: { resetKey: number }) {
   const [revealed, setRevealed] = useState(false);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
-
-  useEffect(() => {
-    setRevealed(false);
-    setSaved(false);
-  }, [resetKey]);
 
   useEffect(() => {
     let alive = true;

@@ -183,3 +183,100 @@ export function setMuted(value: boolean) {
 export function isMuted() {
   return muted;
 }
+
+/**
+ * Original synthesised V8-style engine start: starter crank, ignition catch,
+ * one rev, then a low idle rumble that fades out. Volume kept moderate.
+ */
+export function playEngineStart() {
+  const e = getEngine();
+  if (!e) return;
+  const { ctx, master } = e;
+  const t = ctx.currentTime;
+
+  // Starter motor crank
+  const crank = ctx.createBufferSource();
+  crank.buffer = noiseBuffer(ctx, 0.8);
+  const crankF = ctx.createBiquadFilter();
+  crankF.type = "bandpass";
+  crankF.frequency.value = 260;
+  crankF.Q.value = 1.2;
+  const crankG = ctx.createGain();
+  crankG.gain.value = 0;
+  const crankLfo = ctx.createOscillator();
+  crankLfo.type = "square";
+  crankLfo.frequency.value = 13;
+  const crankDepth = ctx.createGain();
+  crankDepth.gain.value = 0.12;
+  crankLfo.connect(crankDepth).connect(crankG.gain);
+  crank.connect(crankF).connect(crankG).connect(master);
+  crank.start(t);
+  crankLfo.start(t);
+  crank.stop(t + 0.7);
+  crankLfo.stop(t + 0.7);
+
+  // Engine body
+  const start = t + 0.6;
+  const shaper = ctx.createWaveShaper();
+  const curve = new Float32Array(1024);
+  for (let i = 0; i < 1024; i++) {
+    const x = (i / 1023) * 2 - 1;
+    curve[i] = Math.tanh(x * 3.2);
+  }
+  shaper.curve = curve;
+  const lp = ctx.createBiquadFilter();
+  lp.type = "lowpass";
+  lp.Q.value = 2;
+  lp.frequency.setValueAtTime(300, start);
+  lp.frequency.linearRampToValueAtTime(1400, start + 0.45);
+  lp.frequency.exponentialRampToValueAtTime(420, start + 1.6);
+
+  const body = ctx.createGain(); // tremolo target (firing pulses)
+  body.gain.value = 0.6;
+  const env = ctx.createGain();
+  env.gain.setValueAtTime(0.0001, start);
+  env.gain.exponentialRampToValueAtTime(0.42, start + 0.08);
+  env.gain.linearRampToValueAtTime(0.5, start + 0.45);
+  env.gain.linearRampToValueAtTime(0.26, start + 1.4);
+  env.gain.setValueAtTime(0.26, start + 2.4);
+  env.gain.exponentialRampToValueAtTime(0.0001, start + 4.2);
+
+  body.connect(shaper).connect(lp).connect(env).connect(master);
+
+  const rpm = (p: AudioParam, mult: number) => {
+    p.setValueAtTime(26 * mult, start);
+    p.exponentialRampToValueAtTime(92 * mult, start + 0.42);
+    p.exponentialRampToValueAtTime(40 * mult, start + 1.3);
+    p.setValueAtTime(40 * mult, start + 4.2);
+  };
+  const oscs: OscillatorNode[] = [];
+  (
+    [
+      ["sawtooth", 1, 0.5],
+      ["sawtooth", 0.5, 0.6],
+      ["square", 1.5, 0.12],
+    ] as const
+  ).forEach(([type, mult, level]) => {
+    const o = ctx.createOscillator();
+    o.type = type;
+    rpm(o.frequency, mult);
+    const g = ctx.createGain();
+    g.gain.value = level;
+    o.connect(g).connect(body);
+    oscs.push(o);
+  });
+
+  // Firing-pulse tremolo for the burbling idle
+  const trem = ctx.createOscillator();
+  trem.type = "sine";
+  rpm(trem.frequency, 0.25);
+  const tremDepth = ctx.createGain();
+  tremDepth.gain.value = 0.35;
+  trem.connect(tremDepth).connect(body.gain);
+  oscs.push(trem);
+
+  oscs.forEach((o) => {
+    o.start(start);
+    o.stop(start + 4.3);
+  });
+}

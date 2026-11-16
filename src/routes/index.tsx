@@ -1,7 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { OWNER } from "@/config/owner";
-import { playChime, playSweep, setMuted, startAmbience, unlockAudio } from "@/lib/audio";
+import {
+  playChime,
+  playEngineStart,
+  playSweep,
+  setMuted,
+  startAmbience,
+  unlockAudio,
+} from "@/lib/audio";
 import { Welcome } from "@/components/experience/Welcome";
 import { Transition } from "@/components/experience/Transition";
 import { Congratulations } from "@/components/experience/Congratulations";
@@ -37,7 +44,6 @@ function Experience() {
   const [stage, setStage] = useState<Stage>("welcome");
   const [transitionPhase, setTransitionPhase] = useState<"in" | "out">("in");
   const [muted, setMutedState] = useState(false);
-  const [runId, setRunId] = useState(0);
   const timers = useRef<number[]>([]);
 
   const clearTimers = () => {
@@ -54,8 +60,9 @@ function Experience() {
   const begin = useCallback(async () => {
     clearTimers();
     await unlockAudio();
+    playEngineStart();
     startAmbience();
-    playSweep();
+    timers.current.push(window.setTimeout(playSweep, 900));
     window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
     setTransitionPhase("in");
     setStage("transition");
@@ -64,16 +71,9 @@ function Experience() {
         playChime(523.25);
         setStage("experience");
         setTransitionPhase("out");
-      }, 3000),
-      window.setTimeout(() => setTransitionPhase("in"), 4200),
+      }, 3600),
+      window.setTimeout(() => setTransitionPhase("in"), 4800),
     );
-  }, []);
-
-  const replay = useCallback(() => {
-    clearTimers();
-    window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
-    setRunId((n) => n + 1);
-    setStage("welcome");
   }, []);
 
   const toggleSound = useCallback(() => {
@@ -91,16 +91,16 @@ function Experience() {
     <main className="relative bg-background">
       <SoundToggle muted={muted} onToggle={toggleSound} />
 
-      {stage === "welcome" && <Welcome onBegin={begin} leaving={false} />}
+      {stage === "welcome" && <Welcome onBegin={begin} />}
       {showTransition && <Transition phase={transitionPhase} />}
 
       {stage === "experience" && (
-        <div key={runId}>
+        <div>
           <Congratulations />
           <Showcase />
           <Community />
-          <OwnerCard resetKey={runId} />
-          <Finale onReplay={replay} />
+          <OwnerCard />
+          <Finale />
         </div>
       )}
     </main>
