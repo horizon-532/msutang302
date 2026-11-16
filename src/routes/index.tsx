@@ -54,7 +54,6 @@ function Experience() {
   const begin = useCallback(async () => {
     clearTimers();
     await unlockAudio();
-    if (!muted) setMuted(false);
     startAmbience();
     playSweep();
     window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
@@ -68,7 +67,7 @@ function Experience() {
       }, 3000),
       window.setTimeout(() => setTransitionPhase("in"), 4200),
     );
-  }, [muted]);
+  }, []);
 
   const replay = useCallback(() => {
     clearTimers();
