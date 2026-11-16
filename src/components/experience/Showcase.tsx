@@ -1,4 +1,4 @@
-import { useRef, type PointerEvent } from "react";
+import { useRef, type CSSProperties, type PointerEvent } from "react";
 import { OWNER } from "@/config/owner";
 import { Particles } from "./Particles";
 import { ScrollCue } from "./ScrollCue";
@@ -32,7 +32,7 @@ export function Showcase() {
           <p className="eyebrow reveal">Owner Edition</p>
           <h2
             className="text-metal reveal mt-5 font-display text-[clamp(1.9rem,4.2vw,4.25rem)] leading-[1.08] tracking-[0.06em]"
-            style={{ "--d": "120ms" } as React.CSSProperties}
+            style={{ "--d": "120ms" } as CSSProperties}
           >
             MEET YOUR
             <br />
@@ -40,11 +40,11 @@ export function Showcase() {
           </h2>
           <div
             className="red-line reveal mx-auto mt-7 w-40 lg:mx-0"
-            style={{ "--d": "240ms" } as React.CSSProperties}
+            style={{ "--d": "240ms" } as CSSProperties}
           />
           <p
             className="reveal mx-auto mt-7 max-w-sm text-sm leading-relaxed text-muted-foreground lg:mx-0 lg:text-base"
-            style={{ "--d": "360ms" } as React.CSSProperties}
+            style={{ "--d": "360ms" } as CSSProperties}
           >
             Sculpted in black and silver. Finished with a racing-red soul. Made to be heard — and
             to be noticed.
@@ -53,7 +53,7 @@ export function Showcase() {
 
         <div
           className="reveal relative flex items-center justify-center"
-          style={{ "--d": "200ms" } as React.CSSProperties}
+          style={{ "--d": "200ms" } as CSSProperties}
           onPointerMove={onMove}
           onPointerLeave={onLeave}
         >

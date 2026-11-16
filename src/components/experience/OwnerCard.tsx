@@ -13,7 +13,7 @@ import { Particles } from "./Particles";
 import { ScrollCue } from "./ScrollCue";
 import { useInView } from "./useInView";
 
-const CARD_SIZE = "w-[min(920px,92vw,calc((100svh-260px)*1.587))] min-w-[min(300px,92vw)]";
+const CARD_SIZE = "w-[min(920px,92vw,calc((100svh_-_260px)_*_1.587))] min-w-[min(300px,92vw)]";
 
 export function OwnerCard({ resetKey }: { resetKey: number }) {
   const { ref, visible } = useInView<HTMLElement>(0.3);
@@ -140,7 +140,6 @@ export function OwnerCard({ resetKey }: { resetKey: number }) {
               )}
             </div>
           </div>
-          {!revealed && <div className="aspect-[2400/1512] w-full" aria-hidden />}
         </div>
 
         <div
