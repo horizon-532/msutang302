@@ -10,7 +10,6 @@ import {
   loadCardFonts,
 } from "@/lib/owner-card";
 import { Particles } from "./Particles";
-import { ScrollCue } from "./ScrollCue";
 import { useInView } from "./useInView";
 
 const CARD_SIZE = "w-[min(920px,92vw,calc((100svh_-_330px)_*_1.587))] min-w-[min(300px,92vw)]";
@@ -152,7 +151,6 @@ export function OwnerCard() {
           </p>
         </div>
       </div>
-      {revealed && <ScrollCue target="finale" label="Continue" />}
     </section>
   );
 }
