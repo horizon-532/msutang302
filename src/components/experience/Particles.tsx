@@ -3,7 +3,13 @@ import type { CSSProperties } from "react";
 /** Lightweight CSS particles. Positions are deterministic (SSR-safe). */
 export function Particles({ count = 26, className = "" }: { count?: number; className?: string }) {
   const items = Array.from({ length: count }, (_, i) => {
-    const r = (n: number) => ((Math.sin(i * 12.9898 + n * 78.233) * 43758.5453) % 1 + 1) % 1;
+    // Integer hash: identical on server and client (no floating-point drift).
+    const r = (n: number) => {
+      let h = Math.imul(i + 1, 2654435761) ^ Math.imul(n + 7, 40503);
+      h = Math.imul(h ^ (h >>> 15), 2246822519);
+      h ^= h >>> 13;
+      return (h >>> 0) / 4294967296;
+    };
     const size = `${(1 + r(1) * 2.2).toFixed(1)}px`;
     const f = (n: number) => n.toFixed(2);
     return {
