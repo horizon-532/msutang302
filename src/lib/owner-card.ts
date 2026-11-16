@@ -50,7 +50,7 @@ function spaced(
   ctx.textAlign = "left";
   chars.forEach((c, i) => {
     ctx.fillText(c, cx, y);
-    cx += widths[i] + spacing;
+    cx += (widths[i] ?? 0) + spacing;
   });
   ctx.textAlign = prev;
   return total;
