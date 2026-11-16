@@ -4,18 +4,19 @@ import type { CSSProperties } from "react";
 export function Particles({ count = 26, className = "" }: { count?: number; className?: string }) {
   const items = Array.from({ length: count }, (_, i) => {
     const r = (n: number) => ((Math.sin(i * 12.9898 + n * 78.233) * 43758.5453) % 1 + 1) % 1;
-    const size = 1 + r(1) * 2.2;
+    const size = `${(1 + r(1) * 2.2).toFixed(1)}px`;
+    const f = (n: number) => n.toFixed(2);
     return {
       key: i,
       tone: i % 4 === 0 ? "silver" : "red",
       style: {
-        left: `${r(2) * 100}%`,
+        left: `${f(r(2) * 100)}%`,
         width: size,
         height: size,
-        "--t": `${12 + r(3) * 14}s`,
-        "--delay": `${-r(4) * 20}s`,
-        "--dx": `${(r(5) - 0.5) * 80}px`,
-        "--o": `${0.25 + r(6) * 0.55}`,
+        "--t": `${f(12 + r(3) * 14)}s`,
+        "--delay": `${f(-r(4) * 20)}s`,
+        "--dx": `${f((r(5) - 0.5) * 80)}px`,
+        "--o": f(0.25 + r(6) * 0.55),
       } as CSSProperties,
     };
   });
