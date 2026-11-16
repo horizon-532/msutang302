@@ -1,0 +1,5 @@
+# Roadmap
+- [x] Build full Mustang 302 owner experience (welcome → finale)
+- [x] Welcome: remove TOUCH TO BEGIN button; whole screen is an invisible tap target
+- [x] Play an original synthesized engine-start sound when the welcome screen is tapped
+- [x] Finale: remove REPLAY EXPERIENCE button

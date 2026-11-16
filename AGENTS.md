@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Owner name, member ID, model and product photo live only in `src/config/owner.ts`; every screen and the card read from it, so edits happen in one place.
+- The owner card is drawn on a canvas (`src/lib/owner-card.ts`) and that same canvas is displayed and exported, so the PNG always matches what visitors see.
+- All sound is synthesized with Web Audio in `src/lib/audio.ts` and only starts from a user click, to avoid copyrighted audio and browser autoplay blocks.
+- The experience is a single route (`/`) with stage state; no backend, auth or analytics by design.
