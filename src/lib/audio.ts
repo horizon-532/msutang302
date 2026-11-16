@@ -1,0 +1,185 @@
+/**
+ * Original sound design, synthesised live with the Web Audio API.
+ * No recorded or copyrighted audio is used. Nothing plays until the
+ * visitor interacts (calling unlock() from a click handler).
+ */
+type Engine = {
+  ctx: AudioContext;
+  master: GainNode;
+  ambience: GainNode;
+  ambienceStarted: boolean;
+};
+
+let engine: Engine | null = null;
+let muted = false;
+
+function getEngine(): Engine | null {
+  if (typeof window === "undefined") return null;
+  if (engine) return engine;
+  const AC =
+    window.AudioContext ||
+    (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+  if (!AC) return null;
+  const ctx = new AC();
+  const master = ctx.createGain();
+  master.gain.value = muted ? 0 : 0.9;
+  master.connect(ctx.destination);
+  const ambience = ctx.createGain();
+  ambience.gain.value = 0;
+  ambience.connect(master);
+  engine = { ctx, master, ambience, ambienceStarted: false };
+  return engine;
+}
+
+function noiseBuffer(ctx: AudioContext, seconds: number) {
+  const len = Math.floor(ctx.sampleRate * seconds);
+  const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+  const data = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+  return buf;
+}
+
+export async function unlockAudio() {
+  const e = getEngine();
+  if (!e) return;
+  if (e.ctx.state === "suspended") await e.ctx.resume().catch(() => undefined);
+}
+
+/** Low, warm drone pad with a slowly breathing filter. */
+export function startAmbience() {
+  const e = getEngine();
+  if (!e || e.ambienceStarted) return;
+  e.ambienceStarted = true;
+  const { ctx, ambience } = e;
+  const filter = ctx.createBiquadFilter();
+  filter.type = "lowpass";
+  filter.frequency.value = 420;
+  filter.Q.value = 0.7;
+  filter.connect(ambience);
+
+  const lfo = ctx.createOscillator();
+  const lfoGain = ctx.createGain();
+  lfo.frequency.value = 0.06;
+  lfoGain.gain.value = 220;
+  lfo.connect(lfoGain).connect(filter.frequency);
+  lfo.start();
+
+  // D minor-ish open voicing
+  const notes = [73.42, 110, 146.83, 174.61, 220];
+  notes.forEach((f, i) => {
+    [-4, 4].forEach((detune) => {
+      const osc = ctx.createOscillator();
+      osc.type = i < 2 ? "sawtooth" : "triangle";
+      osc.frequency.value = f;
+      osc.detune.value = detune;
+      const g = ctx.createGain();
+      g.gain.value = i < 2 ? 0.05 : 0.035;
+      osc.connect(g).connect(filter);
+      osc.start();
+    });
+  });
+
+  // soft air texture
+  const air = ctx.createBufferSource();
+  air.buffer = noiseBuffer(ctx, 4);
+  air.loop = true;
+  const airF = ctx.createBiquadFilter();
+  airF.type = "bandpass";
+  airF.frequency.value = 900;
+  airF.Q.value = 0.4;
+  const airG = ctx.createGain();
+  airG.gain.value = 0.012;
+  air.connect(airF).connect(airG).connect(ambience);
+  air.start();
+
+  const now = ctx.currentTime;
+  ambience.gain.setValueAtTime(0, now);
+  ambience.gain.linearRampToValueAtTime(0.32, now + 5);
+}
+
+/** Filtered noise whoosh with a low sub swell — the "light sweep" sound. */
+export function playSweep() {
+  const e = getEngine();
+  if (!e) return;
+  const { ctx, master } = e;
+  const now = ctx.currentTime;
+  const src = ctx.createBufferSource();
+  src.buffer = noiseBuffer(ctx, 2.4);
+  const bp = ctx.createBiquadFilter();
+  bp.type = "bandpass";
+  bp.Q.value = 1.4;
+  bp.frequency.setValueAtTime(220, now);
+  bp.frequency.exponentialRampToValueAtTime(2400, now + 1.2);
+  bp.frequency.exponentialRampToValueAtTime(400, now + 2.3);
+  const g = ctx.createGain();
+  g.gain.setValueAtTime(0.0001, now);
+  g.gain.exponentialRampToValueAtTime(0.22, now + 0.9);
+  g.gain.exponentialRampToValueAtTime(0.0001, now + 2.3);
+  src.connect(bp).connect(g).connect(master);
+  src.start(now);
+  src.stop(now + 2.4);
+
+  const sub = ctx.createOscillator();
+  sub.type = "sine";
+  sub.frequency.setValueAtTime(48, now);
+  sub.frequency.exponentialRampToValueAtTime(36, now + 2);
+  const sg = ctx.createGain();
+  sg.gain.setValueAtTime(0.0001, now);
+  sg.gain.exponentialRampToValueAtTime(0.25, now + 0.8);
+  sg.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
+  sub.connect(sg).connect(master);
+  sub.start(now);
+  sub.stop(now + 2.5);
+}
+
+/** Glassy bell chime — used for reveals. */
+export function playChime(base = 523.25) {
+  const e = getEngine();
+  if (!e) return;
+  const { ctx, master } = e;
+  const now = ctx.currentTime;
+  [1, 2.01, 3.0, 4.2].forEach((mult, i) => {
+    const osc = ctx.createOscillator();
+    osc.type = "sine";
+    osc.frequency.value = base * mult;
+    const g = ctx.createGain();
+    const peak = 0.12 / (i + 1);
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.exponentialRampToValueAtTime(peak, now + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 2.6 - i * 0.4);
+    osc.connect(g).connect(master);
+    osc.start(now);
+    osc.stop(now + 2.8);
+  });
+}
+
+/** Short soft tick for minor UI actions. */
+export function playTick() {
+  const e = getEngine();
+  if (!e) return;
+  const { ctx, master } = e;
+  const now = ctx.currentTime;
+  const osc = ctx.createOscillator();
+  osc.type = "triangle";
+  osc.frequency.setValueAtTime(1400, now);
+  osc.frequency.exponentialRampToValueAtTime(600, now + 0.08);
+  const g = ctx.createGain();
+  g.gain.setValueAtTime(0.06, now);
+  g.gain.exponentialRampToValueAtTime(0.0001, now + 0.12);
+  osc.connect(g).connect(master);
+  osc.start(now);
+  osc.stop(now + 0.15);
+}
+
+export function setMuted(value: boolean) {
+  muted = value;
+  const e = engine;
+  if (!e) return;
+  const now = e.ctx.currentTime;
+  e.master.gain.cancelScheduledValues(now);
+  e.master.gain.setTargetAtTime(value ? 0 : 0.9, now, 0.15);
+}
+
+export function isMuted() {
+  return muted;
+}
