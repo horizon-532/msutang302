@@ -251,7 +251,7 @@ export function drawOwnerCard(canvas: HTMLCanvasElement, data: CardData) {
   ctx.fillStyle = "rgba(220,224,232,0.82)";
   spaced(ctx, "YOUR SOUND. YOUR IDENTITY.", W - P, by - 64, 10, "right");
 
-  ctx.font = `500 22px "${SANS}"`;
+  ctx.font = `500 26px "${SANS}"`;
   ctx.fillStyle = "rgba(200,204,212,0.5)";
   spaced(
     ctx,

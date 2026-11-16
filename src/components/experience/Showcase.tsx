@@ -27,11 +27,11 @@ export function Showcase() {
       className="section-screen vignette bg-void py-20 lg:py-0"
     >
       <Particles count={14} />
-      <div className="mx-auto grid w-full max-w-[1400px] items-center gap-6 px-6 sm:px-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-4 lg:px-16">
+      <div className="mx-auto grid w-full max-w-[1400px] items-center gap-6 px-6 sm:px-10 lg:grid-cols-[1fr_1.15fr] lg:gap-4 lg:px-16">
         <div className="relative z-10 text-center lg:text-left">
           <p className="eyebrow reveal">Owner Edition</p>
           <h2
-            className="text-metal reveal mt-5 font-display text-[clamp(1.9rem,4.2vw,4.25rem)] leading-[1.08] tracking-[0.06em]"
+            className="text-metal reveal mt-5 font-display text-[clamp(1.7rem,3.3vw,3.6rem)] leading-[1.08] tracking-[0.06em]"
             style={{ "--d": "120ms" } as CSSProperties}
           >
             MEET YOUR

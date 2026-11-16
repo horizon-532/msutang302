@@ -13,7 +13,7 @@ import { Particles } from "./Particles";
 import { ScrollCue } from "./ScrollCue";
 import { useInView } from "./useInView";
 
-const CARD_SIZE = "w-[min(920px,92vw,calc((100svh_-_260px)_*_1.587))] min-w-[min(300px,92vw)]";
+const CARD_SIZE = "w-[min(920px,92vw,calc((100svh_-_330px)_*_1.587))] min-w-[min(300px,92vw)]";
 
 export function OwnerCard({ resetKey }: { resetKey: number }) {
   const { ref, visible } = useInView<HTMLElement>(0.3);
@@ -78,7 +78,7 @@ export function OwnerCard({ resetKey }: { resetKey: number }) {
   };
 
   return (
-    <section id="owner-card" ref={ref} data-visible={visible} className="section-screen vignette bg-void py-20">
+    <section id="owner-card" ref={ref} data-visible={visible} className="section-screen vignette bg-void py-12">
       <Particles count={20} />
       <div
         aria-hidden
@@ -93,7 +93,7 @@ export function OwnerCard({ resetKey }: { resetKey: number }) {
           YOUR SOUND. YOUR IDENTITY.
         </h2>
 
-        <div className={`relative mt-8 ${CARD_SIZE}`}>
+        <div className={`relative mt-6 ${CARD_SIZE}`}>
           {/* Sealed state */}
           <div
             className={`holo-border carbon-texture absolute inset-0 flex flex-col items-center justify-center gap-6 rounded-[clamp(12px,3.5%,28px)] bg-card shadow-[var(--shadow-cinematic)] transition-all duration-700 ${
@@ -143,7 +143,7 @@ export function OwnerCard({ resetKey }: { resetKey: number }) {
         </div>
 
         <div
-          className={`mt-8 flex flex-col items-center gap-3 transition-all duration-700 ${
+          className={`mt-6 flex flex-col items-center gap-2 transition-all duration-700 ${
             revealed ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"
           }`}
           style={{ transitionDelay: revealed ? "1.2s" : "0s" }}

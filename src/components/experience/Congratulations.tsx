@@ -12,7 +12,7 @@ export function Congratulations() {
       <div className="flex flex-col items-center px-6 text-center">
         <div className="red-line animate-fade-in w-24" style={{ animationDelay: "0.2s" }} />
         <h2
-          className="text-metal animate-fade-up mt-8 font-display text-[clamp(2rem,6.4vw,6rem)] leading-[1.05] tracking-[0.08em]"
+          className="text-metal animate-fade-up mt-8 font-display text-[clamp(1.5rem,5vw,5.4rem)] leading-[1.05] tracking-[0.05em]"
           style={{ animationDelay: "0.35s" }}
         >
           CONGRATULATIONS!
