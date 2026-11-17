@@ -30,7 +30,8 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- Owner name, member ID, model and product photo live only in `src/config/owner.ts`; every screen and the card read from it, so edits happen in one place.
+- Owner name, member ID, model and product part renders live only in `src/config/owner.ts`; every screen and the card read from it, so edits happen in one place.
 - The owner card is drawn on a canvas (`src/lib/owner-card.ts`) and that same canvas is displayed and exported, so the PNG always matches what visitors see.
 - All sound is synthesized with Web Audio in `src/lib/audio.ts` and only starts from a user click, to avoid copyrighted audio and browser autoplay blocks.
 - The experience is a single route (`/`) with stage state; no backend, auth or analytics by design.
+- The Torq exploded view is driven by pure scroll math in `src/lib/explode.ts` (tested), with part poses as CSS vars in `Showcase.tsx`, so timing and layout tune independently.

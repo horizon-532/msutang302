@@ -27,7 +27,7 @@ export function Congratulations() {
           A new chapter in sound and style begins here.
         </p>
       </div>
-      <ScrollCue target="showcase" label="Meet your Mustang 302" />
+      <ScrollCue target="showcase" label="Meet your Mustang 302 Torq" />
     </section>
   );
 }

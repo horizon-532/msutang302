@@ -1,4 +1,9 @@
-import productImage from "@/assets/mustang-302-headphones.jpg";
+import torqCase from "@/assets/torq/case.webp";
+import torqEarbud from "@/assets/torq/earbud.webp";
+import torqDriver from "@/assets/torq/driver.webp";
+import torqPcb from "@/assets/torq/pcb.webp";
+import torqBattery from "@/assets/torq/battery.webp";
+import torqEartip from "@/assets/torq/eartip.webp";
 
 /**
  * OWNER CONFIGURATION — edit these values to personalise the experience.
@@ -9,11 +14,19 @@ export const OWNER = {
   cardName: "inder01x",
   memberId: "M302-0001",
   model: "Mustang 302",
+  /** Full product name shown in the scroll showcase. */
+  productName: "Mustang 302 Torq",
   /**
-   * Product photo shown in the showcase. Replace the file at
-   * src/assets/mustang-302-headphones.jpg (same name) with your own photo,
-   * then set productImageIsIllustrative to false.
+   * Product renders used by the scroll-driven exploded view
+   * (black 302 charging case + earbuds and their inner parts).
    */
-  productImage,
+  productParts: {
+    case: torqCase,
+    earbud: torqEarbud,
+    driver: torqDriver,
+    pcb: torqPcb,
+    battery: torqBattery,
+    eartip: torqEartip,
+  },
   productImageIsIllustrative: true,
 } as const;

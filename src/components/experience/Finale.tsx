@@ -35,7 +35,7 @@ export function Finale() {
       </div>
       <p className="absolute bottom-5 left-0 right-0 mx-auto max-w-3xl px-6 text-center text-[0.6rem] leading-relaxed tracking-wider text-muted-foreground/60">
         An independent, fan-made personal experience. Not affiliated with, endorsed by or issued by
-        Ford Motor Company or any headphone manufacturer.
+        Ford Motor Company or any audio product manufacturer.
       </p>
     </section>
   );

@@ -431,3 +431,79 @@
     display: none;
   }
 }
+
+/* ---------- Torq exploded view (driven by --e on .torq-stage) ---------- */
+.torq-stage {
+  width: min(94vw, 1100px, calc((100svh - 300px) * 1.6));
+  aspect-ratio: 16 / 10;
+}
+.torq-stage[data-layout="port"] {
+  width: min(94vw, calc((100svh - 270px) / 1.5));
+  aspect-ratio: 10 / 15;
+}
+.torq-part {
+  position: absolute;
+  margin: 0;
+  left: calc((var(--ax) + (var(--bx) - var(--ax)) * var(--e)) * 1%);
+  top: calc((var(--ay) + (var(--by) - var(--ay)) * var(--e)) * 1%);
+  width: calc((var(--aw) + (var(--bw) - var(--aw)) * var(--e)) * 1%);
+  opacity: calc(var(--ao) + (var(--bo) - var(--ao)) * var(--e));
+  transform: translate(-50%, -50%) scale(calc(var(--as) + (var(--bs) - var(--as)) * var(--e)));
+  will-change: left, top, width, transform, opacity;
+}
+.torq-spin {
+  transform: rotate(calc((var(--ar) + (var(--br) - var(--ar)) * var(--e)) * 1deg));
+}
+.torq-label {
+  position: absolute;
+  left: 50%;
+  width: max-content;
+  max-width: min(11rem, 26vw);
+  text-align: center;
+  transform: translateX(-50%);
+  opacity: calc((var(--e) - 0.7) * 3.4);
+  pointer-events: none;
+}
+.torq-label[data-at="top"] {
+  bottom: 100%;
+  padding-bottom: 0.4rem;
+}
+.torq-label[data-at="bottom"] {
+  top: 100%;
+  padding-top: 0.4rem;
+}
+.torq-label-line {
+  display: block;
+  width: 1px;
+  height: 0.9rem;
+  margin: 0 auto 0.3rem;
+  background: var(--racing-glow);
+  box-shadow: 0 0 6px var(--racing-glow);
+}
+.torq-label[data-at="top"] .torq-label-line {
+  order: 2;
+  margin: 0.3rem auto 0;
+}
+.torq-label[data-at="top"] {
+  display: flex;
+  flex-direction: column;
+}
+.torq-core-glow {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  width: 70%;
+  height: 46%;
+  transform: translate(-50%, -50%) scale(calc(0.7 + var(--e) * 0.5));
+  background: radial-gradient(closest-side, oklch(0.58 0.22 27 / 0.42), oklch(0.58 0.22 27 / 0.12) 55%, transparent);
+  opacity: calc(0.35 + var(--e) * 0.65);
+  pointer-events: none;
+}
+.torq-stage[data-layout="port"] .torq-core-glow {
+  top: 30%;
+  width: 90%;
+}
+.torq-progress {
+  height: calc(var(--p, 0) * 100%);
+  box-shadow: 0 0 8px var(--racing-glow);
+}
